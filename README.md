@@ -1,11 +1,10 @@
 # DexMachina: Human-Policy
-This version first pretrain a neural retargeting policy that replaces dexpilot retargeting in original version.
-The pretrained weights are then loaded (and optionally fine-tuned online) during PPO training.
-
-See [documentation](https://dexrobot.feishu.cn/docx/SQN1dz8qqojVPbxuLsqcR8ldnFc), section Plan 2
+This branch is part of the [HOVER Retargeting Project](https://daisydai008.github.io/iros-workshop/), which builds upon the [DexMachina project](https://dexmachina-submission.github.io/). We designed and implemented an enhanced closed-loop reinforcement learning algorithm that improves real-time feedback, enabling a dexterous robotic hand to react and correct its actions dynamically to complete tasks more effectively.
 
 ## Running Instruction
 ### Pretrain the Retargeting NN
+
+Under this system, we first pretrain a neural retargeting policy that maps human hand motion data to the robot’s kinematic space, replacing the DexPilot retargeting module used in the original version. The pretrained weights are then loaded into the PPO training pipeline, where they can optionally be fine-tuned online during learning to improve real-time performance and adaptability.
 
 First run the following script to pretrain a NN retargeting policy model.
 
@@ -35,8 +34,6 @@ Current script has online supervised retargeting flags activated by default:
 ```
 If you want to freeze the retargeter during PPO (i.e., use the pretrained model without updating it), simply omit `--retarget_learn`. Keep `--retarget_ckpt` so it loads the pretrained weights.
 
-You could also make adjustments according to instructions in [this README](http://192.168.10.116/HlnnnnnWnnng/dexmachina_test/-/blob/test/README.md?ref_type=heads)
-
 ## Two-stage policy
 
 This adds a two-stage policy that sits on top of PPO with a small custom network. It separates observations between the two heads:
@@ -44,7 +41,7 @@ This adds a two-stage policy that sits on top of PPO with a small custom network
 * **Human (Δh) head:** sees **robot state + object state** (to mimic a human operator with vision).
 * **Robot head:** sees **robot state + retargeted q\*** only (no direct object state).
 
-Implementation: see [`two_stage_policy.py`](http://192.168.10.116/HlnnnnnWnnng/dexmachina_test/-/blob/human-policy/dexmachina/rl/two_stage_policy.py).
+Implementation: see [`two_stage_policy.py`](https://github.com/HlnnnWnng/dexmachina_human_policy/blob/human-policy/dexmachina/rl/two_stage_policy.py).
 
 ### Train PPO with two stage policy
 
